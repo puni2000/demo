@@ -8,9 +8,6 @@ import lombok.Setter;
 import java.time.LocalDateTime;
 
 
-//@AllArgumentConstructor
-//@NoArgumentConstructor
-//@RequiredArgumentConstructor
 @Builder
 @Getter
 @Setter

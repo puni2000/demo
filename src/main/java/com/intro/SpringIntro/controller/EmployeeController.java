@@ -34,8 +34,8 @@ public class EmployeeController {
     }
 
     @GetMapping("/getAll")
-    public List<EmployeeDTO> getAllEmp(){
-        return service.getAllEmployee();
+    public ResponseEntity<List<EmployeeDTO>> getAllEmp(){
+        return ResponseEntity.status(HttpStatus.OK).body(service.getAllEmployee());
     }
 
     @DeleteMapping("/{id}")
@@ -45,23 +45,23 @@ public class EmployeeController {
     }
 
     @PutMapping("/updateById/{id}")
-    public EmployeeDTO updateEmp(@RequestBody EmployeeDTO dto,@PathVariable Long id){
-        return service.updateById(dto,id);
+    public ResponseEntity<EmployeeDTO> updateEmp(@RequestBody EmployeeDTO dto,@PathVariable Long id){
+        return ResponseEntity.status(HttpStatus.OK).body(service.updateById(dto,id));
     }
 
     @PatchMapping("/patchMapping/{id}")
-    public EmployeeDTO partialUpdate(@RequestBody EmployeeDTO dto, @PathVariable Long id){
-        return service.partialUpdate(dto,id);
+    public ResponseEntity<EmployeeDTO> partialUpdate(@RequestBody EmployeeDTO dto, @PathVariable Long id){
+        return ResponseEntity.status(HttpStatus.OK).body(service.partialUpdate(dto,id));
     }
 
     @GetMapping("/getByName/{ename}")
-    public List<EmployeeDTO> getByEname(@PathVariable String ename){
-        return service.getByName(ename);
+    public ResponseEntity<List<EmployeeDTO>> getByEname(@PathVariable String ename){
+        return ResponseEntity.status(HttpStatus.OK).body(service.getByName(ename));
     }
 
     @GetMapping("/getByJob/{job}")
-    public List<EmployeeDTO> getByJob(@PathVariable String job){
-        return service.getByJob(job);
+    public ResponseEntity<List<EmployeeDTO>> getByJob(@PathVariable String job){
+        return ResponseEntity.status(HttpStatus.OK).body(service.getByJob(job));
     }
 
 

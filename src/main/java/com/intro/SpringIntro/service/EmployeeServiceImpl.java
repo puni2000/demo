@@ -1,6 +1,7 @@
 package com.intro.SpringIntro.service;
 
 import com.intro.SpringIntro.Entities.Employee;
+import com.intro.SpringIntro.Exception.EmptyListException;
 import com.intro.SpringIntro.Exception.ResourceNotFoundException;
 import com.intro.SpringIntro.dto.EmployeeDTO;
 import com.intro.SpringIntro.repository.EmployeeRepo;
@@ -51,6 +52,9 @@ public class EmployeeServiceImpl implements EmployeeService{
     public List<EmployeeDTO> getAllEmployee() {
         List<Employee> empList = repo.findAll();
 
+        if(empList.isEmpty())
+            throw new EmptyListException("Employees Do not exists.Please add employees!!");
+
         return  empList
                     .stream()
                     .map((emp)-> modelMapper.map(emp,EmployeeDTO.class))
@@ -98,7 +102,10 @@ public class EmployeeServiceImpl implements EmployeeService{
     public List<EmployeeDTO> getByName(String ename) {
         List<Employee> empList= repo.findByEname(ename);
 
-       return empList.stream()
+        if(empList.isEmpty())
+            throw new EmptyListException("Employees Do not exists by name "+ename);
+
+        return empList.stream()
                 .map((emp) -> modelMapper.map(emp, EmployeeDTO.class))
                 .collect(Collectors.toList());
     }
@@ -106,6 +113,10 @@ public class EmployeeServiceImpl implements EmployeeService{
     @Override
     public List<EmployeeDTO> getByJob(String job) {
         List<Employee> empList= repo.findByJob(job);
+
+        if(empList.isEmpty())
+            throw new EmptyListException("Employees Do not exists by job "+job);
+
 
         return empList.stream()
                 .map((emp) -> modelMapper.map(emp, EmployeeDTO.class))
